@@ -6934,13 +6934,15 @@ void hcl::reduzierlibtiff()
 	const string lcrep{"/usr/lib64 /usr/lib "},
 				lcsou{"/usr/local/lib64 /usr/local/lib "},
 				tykr{"\\( -type f -o -type l \\) "},
-				namkr{"-name 'libtiff*' "};
+				namkr{"-name 'libtiff*' "},
+				// 28.12.26: mitgelieferte Bibliotheken von Python-Paketen (z.B. pillow.libs) nicht loeschen
+				nsitek{"-not -path '*/site-packages/*' "};
 	if (systemrueck("find "+lcrep+" -maxdepth 2 "+tykr+namkr+"-print -quit",obverb,oblog,&qrueck,/*obsudc=*/0) &&
 			systemrueck("find "+lcsou+" -maxdepth 2 "+tykr+namkr+"-print -quit",obverb,oblog,&qrueck, /*obsudc=*/0)) {
 		if (obsotiff) {
-			systemrueck("find "+lcrep+tykr+namkr+"-delete",obverb,oblog,&qrueck,/*obsudc=*/1);
+			systemrueck("find "+lcrep+tykr+namkr+nsitek+"-delete",obverb,oblog,&qrueck,/*obsudc=*/1);
 		} else {
-			systemrueck("find "+lcsou+tykr+namkr+"-delete",obverb,oblog,&qrueck, /*obsudc=*/1);
+			systemrueck("find "+lcsou+tykr+namkr+nsitek+"-delete",obverb,oblog,&qrueck, /*obsudc=*/1);
 			tuloeschen(tiffmark,"",obverb,oblog);
 		} // 		if (obsotiff) else
 		systemrueck("ldconfig /usr",obverb,oblog,/*rueck=*/0,/*obsudc=*/1);
