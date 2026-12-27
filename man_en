@@ -2,7 +2,7 @@
 .\" manual page for ²DPROG²
 .\" write to geraldschade@gmx.de if You discover an error or a deficit in the program
 .pc
-.TH man 1 "12.10.26" "Version 0.47264" "\fB²DPROG²\fR man page"
+.TH man 1 "28.12.26" "Version 0.47264" "\fB²DPROG²\fR man page"
 .SH NAME
 \fB²DPROG² \- Call list\fR: reads the call list of an AVM FRITZ!Box via TR-064 and records new calls in a MariaDB database
 .br
