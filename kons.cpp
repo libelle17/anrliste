@@ -6930,7 +6930,8 @@ void hcl::dodovi(const svec d1,const svec d2)
 // in pruefhyla, pruefocr, prueftif und gitpull
 void hcl::reduzierlibtiff()
 {
-	svec qrueck;
+	svec qrueck,
+			 qrueck2; // 28.12.26: eigene Liste, da systemrueck bei find die Gesamtzahl der Elemente zurueckliefert
 	const string lcrep{"/usr/lib64 /usr/lib "},
 				lcsou{"/usr/local/lib64 /usr/local/lib "},
 				tykr{"\\( -type f -o -type l \\) "},
@@ -6938,7 +6939,7 @@ void hcl::reduzierlibtiff()
 				// 28.12.26: mitgelieferte Bibliotheken von Python-Paketen (z.B. pillow.libs) nicht loeschen
 				nsitek{"-not -path '*/site-packages/*' "};
 	if (systemrueck("find "+lcrep+" -maxdepth 2 "+tykr+namkr+"-print -quit",obverb,oblog,&qrueck,/*obsudc=*/0) &&
-			systemrueck("find "+lcsou+" -maxdepth 2 "+tykr+namkr+"-print -quit",obverb,oblog,&qrueck, /*obsudc=*/0)) {
+			systemrueck("find "+lcsou+" -maxdepth 2 "+tykr+namkr+"-print -quit",obverb,oblog,&qrueck2, /*obsudc=*/0)) {
 		if (obsotiff) {
 			systemrueck("find "+lcrep+tykr+namkr+nsitek+"-delete",obverb,oblog,&qrueck,/*obsudc=*/1);
 		} else {
